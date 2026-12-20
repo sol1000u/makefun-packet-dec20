@@ -35,6 +35,7 @@ if (chars < 1 || chars > 180) throw new Error(`length ${chars} out of range 1-18
 if (!sentence.endsWith(".") || sentence.slice(0, -1).includes(".")) {
   throw new Error("must be a single sentence ending with one full stop");
 }
+if (/ {2,}|\t/.test(sentence)) throw new Error("must contain no double spaces or tabs");
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", sentence, "utf8");
